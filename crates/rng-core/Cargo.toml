@@ -1,0 +1,8 @@
+[package]
+name = "rng-core"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Pure Rust PRNG, distribution, and time-series ring buffer engine for wasm-rng-graph"
+
+[dependencies]

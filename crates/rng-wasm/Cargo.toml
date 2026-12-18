@@ -1,0 +1,13 @@
+[package]
+name = "rng-wasm"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "WebAssembly bindings for wasm-rng-graph"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+rng-core = { path = "../rng-core" }
+wasm-bindgen = "0.2"
