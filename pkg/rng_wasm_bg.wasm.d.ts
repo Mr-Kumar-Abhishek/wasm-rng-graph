@@ -1,0 +1,32 @@
+/* tslint:disable */
+/* eslint-disable */
+export const memory: WebAssembly.Memory;
+export const __wbg_wasmrnggraph_free: (a: number, b: number) => void;
+export const wasmrnggraph_capacity: (a: number) => number;
+export const wasmrnggraph_clear: (a: number) => void;
+export const wasmrnggraph_export_csv: (a: number) => [number, number];
+export const wasmrnggraph_is_paused: (a: number) => number;
+export const wasmrnggraph_latest: (a: number) => number;
+export const wasmrnggraph_mean: (a: number) => number;
+export const wasmrnggraph_new: (a: bigint) => number;
+export const wasmrnggraph_range_max: (a: number) => number;
+export const wasmrnggraph_range_min: (a: number) => number;
+export const wasmrnggraph_rate_hz: (a: number) => number;
+export const wasmrnggraph_reseed: (a: number, b: bigint) => void;
+export const wasmrnggraph_sample_count: (a: number) => number;
+export const wasmrnggraph_set_algorithm: (a: number, b: number) => void;
+export const wasmrnggraph_set_capacity: (a: number, b: number) => void;
+export const wasmrnggraph_set_distribution: (a: number, b: number) => void;
+export const wasmrnggraph_set_range: (a: number, b: number, c: number) => void;
+export const wasmrnggraph_set_rate_hz: (a: number, b: number) => void;
+export const wasmrnggraph_std_dev: (a: number) => number;
+export const wasmrnggraph_tick: (a: number, b: number) => number;
+export const wasmrnggraph_timestamps: (a: number) => [number, number];
+export const wasmrnggraph_toggle_pause: (a: number) => number;
+export const wasmrnggraph_total_generated: (a: number) => bigint;
+export const wasmrnggraph_values: (a: number) => [number, number];
+export const wasmrnggraph_window_max: (a: number) => number;
+export const wasmrnggraph_window_min: (a: number) => number;
+export const __wbindgen_externrefs: WebAssembly.Table;
+export const __wbindgen_free: (a: number, b: number, c: number) => void;
+export const __wbindgen_start: () => void;

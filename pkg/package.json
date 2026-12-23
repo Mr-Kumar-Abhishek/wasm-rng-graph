@@ -1,0 +1,17 @@
+{
+  "name": "rng-wasm",
+  "type": "module",
+  "description": "WebAssembly bindings for wasm-rng-graph",
+  "version": "0.1.0",
+  "license": "MIT",
+  "files": [
+    "rng_wasm_bg.wasm",
+    "rng_wasm.js",
+    "rng_wasm.d.ts"
+  ],
+  "main": "rng_wasm.js",
+  "types": "rng_wasm.d.ts",
+  "sideEffects": [
+    "./snippets/*"
+  ]
+}

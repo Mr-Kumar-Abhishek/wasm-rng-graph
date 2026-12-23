@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>WASM RNG Graph — Real-Time Flowing Randomness</title>
+    <meta
+      name="description"
+      content="Real-time flowing random number generator graph powered by Rust and WebAssembly."
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <h1>WASM RNG Graph</h1>
+          <span id="status-badge" class="status-badge live">LIVE</span>
+        </div>
+        <div class="actions">
+          <button id="btn-pause" type="button" class="btn btn-primary">Pause</button>
+          <button id="btn-reseed" type="button" class="btn">Reseed</button>
+          <button id="btn-clear" type="button" class="btn">Clear</button>
+          <button id="btn-csv" type="button" class="btn">CSV</button>
+        </div>
+      </header>
+
+      <section class="stats-grid" aria-label="Live statistics">
+        <div class="stat-card">
+          <span class="stat-label">Latest</span>
+          <strong id="stat-latest" class="stat-value">0.00</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Mean</span>
+          <strong id="stat-mean" class="stat-value">0.00</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Std Dev</span>
+          <strong id="stat-stddev" class="stat-value">0.00</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Samples</span>
+          <strong id="stat-count" class="stat-value">0</strong>
+        </div>
+      </section>
+
+      <main class="workspace">
+        <section class="graph-card" aria-label="Real-time random number graph">
+          <div class="graph-header">
+            <span id="graph-meta" class="graph-meta">Xorshift64* · Uniform · 20 Hz</span>
+            <span id="scrub-readout" class="scrub-readout" hidden></span>
+          </div>
+          <div class="canvas-wrap">
+            <canvas id="rng-canvas" aria-label="Flowing random number time-series graph"></canvas>
+          </div>
+          <div class="graph-footer">
+            <span>Touch or drag on graph to inspect samples</span>
+            <span id="stat-minmax">Min: -- · Max: --</span>
+          </div>
+        </section>
+
+        <aside class="controls-card" aria-label="Generator controls">
+          <div class="control-group">
+            <label for="select-algo">PRNG Algorithm</label>
+            <select id="select-algo">
+              <option value="0" selected>Xorshift64*</option>
+              <option value="1">SplitMix64</option>
+              <option value="2">PCG32 (XSH-RR)</option>
+              <option value="3">LCG64 (MMIX)</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label for="select-dist">Distribution</label>
+            <select id="select-dist">
+              <option value="0" selected>Uniform</option>
+              <option value="1">Gaussian (Normal)</option>
+              <option value="2">Random Walk</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <div class="label-row">
+              <label for="slider-rate">Sample Rate</label>
+              <span id="rate-label" class="mono">20 Hz</span>
+            </div>
+            <input id="slider-rate" type="range" min="1" max="60" step="1" value="20" />
+          </div>
+
+          <div class="control-group">
+            <div class="label-row">
+              <label for="slider-cap">Window Samples</label>
+              <span id="cap-label" class="mono">240</span>
+            </div>
+            <input id="slider-cap" type="range" min="30" max="600" step="10" value="240" />
+          </div>
+
+          <div class="range-row">
+            <div class="control-group">
+              <label for="input-min">Min</label>
+              <input id="input-min" type="number" step="any" value="0" />
+            </div>
+            <div class="control-group">
+              <label for="input-max">Max</label>
+              <input id="input-max" type="number" step="any" value="100" />
+            </div>
+          </div>
+        </aside>
+      </main>
+    </div>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
